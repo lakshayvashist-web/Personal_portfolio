@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lakshay Vashist — Founder's Office · Growth · Strategy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8f3;
+      --bg-soft: #f0ebe0;
+      --surface: #ffffff;
+      --line: rgba(180,140,60,0.13);
+      --line-accent: rgba(232,150,58,0.32);
+      --ink: #1a1510;
+      --ink-soft: #6a5c48;
+      --muted: #a09080;
+      --accent: #e8963a;
+      --accent-soft: rgba(232,150,58,0.14);
+      --accent-tint: rgba(232,150,58,0.07);
+      --tag-bg: #f0ebe0;
+      --nav-bg: rgba(255,255,255,0.82);
+    }
+    html[data-theme="dark"] {
+      --bg: #0b0a08;
+      --bg-soft: #111008;
+      --surface: #131108;
+      --line: rgba(255,200,100,0.08);
+      --line-accent: rgba(232,150,58,0.28);
+      --ink: #f0ead8;
+      --ink-soft: #8a7f6a;
+      --muted: #5a5245;
+      --accent-soft: rgba(232,150,58,0.18);
+      --accent-tint: rgba(232,150,58,0.08);
+      --tag-bg: #1a1810;
+      --nav-bg: rgba(11,10,8,0.85);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ink); font-family: 'DM Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background 0.35s, color 0.35s; }
+    a { color: inherit; text-decoration: none; }
+    [data-reveal] { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal] { opacity: 1 !important; transform: none !important; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</helmet>
+
+<!-- ─── FLOATING NAV ──────────────────────────────── -->
+<header style="position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:200;width:min(94%,980px)">
+  <nav style="display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:7px 7px 7px 20px;background:var(--nav-bg);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);border:1px solid var(--line);border-radius:999px;box-shadow:0 8px 28px -8px rgba(0,0,0,0.12)">
+    <a href="#" style="font-family:'Syne',sans-serif;font-weight:800;font-size:17px;color:var(--ink);letter-spacing:-0.02em">LV</a>
+    <div style="display:flex;justify-content:center;gap:2px">
+      <a href="#ventures" style="padding:8px 13px;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);border-radius:999px;transition:color 0.2s" style-hover="color:var(--accent)">Work</a>
+      <a href="#strategy" style="padding:8px 13px;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);border-radius:999px;transition:color 0.2s" style-hover="color:var(--accent)">Strategy</a>
+      <a href="#experience" style="padding:8px 13px;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);border-radius:999px;transition:color 0.2s" style-hover="color:var(--accent)">Experience</a>
+      <a href="#about" style="padding:8px 13px;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);border-radius:999px;transition:color 0.2s" style-hover="color:var(--accent)">About</a>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button data-theme-toggle style="width:34px;height:34px;display:grid;place-items:center;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:none;cursor:pointer;transition:border-color 0.2s,color 0.2s" style-hover="border-color:var(--accent);color:var(--accent)">
+        <span data-icon-sun style="display:none;line-height:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span>
+        <span data-icon-moon style="line-height:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+      </button>
+      <a href="/cdn-cgi/l/email-protection#224e4349514a435b0c1017121010625151400c5141434e47500c414d4f" style="display:inline-flex;align-items:center;padding:10px 18px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;border-radius:999px;transition:opacity 0.2s;white-space:nowrap" style-hover="opacity:0.82">Hire me ↗</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ─── HERO ─────────────────────────────────────── -->
+<section style="padding:clamp(120px,14vw,156px) clamp(24px,4vw,56px) clamp(48px,5vw,72px);max-width:1240px;margin:0 auto">
+  <div data-reveal data-delay="0" style="font-size:11px;font-weight:600;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase;margin-bottom:22px">Lakshay Vashist</div>
+
+  <h1 data-reveal data-delay="100" style="font-family:'Syne',sans-serif;font-size:clamp(50px,7.5vw,108px);font-weight:800;line-height:0.91;letter-spacing:-0.03em;color:var(--ink);margin-bottom:28px">I turn chaos<br><span style="color:var(--accent)">into growth.</span></h1>
+
+  <div data-reveal data-delay="220" style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px">
+    <span style="font-size:12px;color:var(--muted);padding:5px 14px;border:1px solid var(--line);border-radius:100px;letter-spacing:0.02em">Founder's Office</span>
+    <span style="font-size:12px;color:var(--muted);padding:5px 14px;border:1px solid var(--line);border-radius:100px;letter-spacing:0.02em">Chief of Staff</span>
+    <span style="font-size:12px;color:var(--muted);padding:5px 14px;border:1px solid var(--line);border-radius:100px;letter-spacing:0.02em">Growth &amp; Strategy</span>
+  </div>
+
+  <p data-reveal data-delay="320" style="font-size:16px;color:var(--ink-soft);max-width:480px;line-height:1.72;font-weight:300;margin-bottom:32px">MBA candidate at Scaler School of Business. 2 years at 100–120% quota in healthcare sales. 3 co-founded startups, 5 case comp podiums.</p>
+
+  <div data-reveal data-delay="420" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:48px">
+    <a href="#ventures" style="display:inline-flex;align-items:center;gap:7px;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;background:var(--accent);color:#fff;padding:13px 24px;border-radius:8px;letter-spacing:0.01em;transition:opacity 0.2s,transform 0.2s" style-hover="opacity:0.88;transform:translateY(-1px)">See Work ↓</a>
+    <a href="/cdn-cgi/l/email-protection#7f131e140c171e06514d4a4f4d4d3f0c0c1d510c1c1e131a0d511c1012" style="display:inline-flex;align-items:center;font-size:14px;color:var(--ink);padding:13px 24px;border-radius:8px;border:1px solid var(--line);transition:border-color 0.2s" style-hover="border-color:var(--accent)">Get in Touch</a>
+  </div>
+
+  <!-- Stats row -->
+  <div data-reveal data-delay="520" style="display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding-top:32px">
+    <div style="padding-right:20px;border-right:1px solid var(--line)">
+      <div style="font-family:'Syne',sans-serif;font-size:clamp(34px,4vw,52px);font-weight:800;color:var(--accent);line-height:1;margin-bottom:7px"><span data-count="8" data-suffix="x">8x</span></div>
+      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;line-height:1.5">Return on seed<br>capital — VYBE</div>
+    </div>
+    <div style="padding:0 20px;border-right:1px solid var(--line)">
+      <div style="font-family:'Syne',sans-serif;font-size:clamp(34px,4vw,52px);font-weight:800;color:var(--ink);line-height:1;margin-bottom:7px"><span data-count="120" data-suffix="%+">120%+</span></div>
+      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;line-height:1.5">Quota achieved<br>across 4 orgs</div>
+    </div>
+    <div style="padding:0 20px;border-right:1px solid var(--line)">
+      <div style="font-family:'Syne',sans-serif;font-size:clamp(34px,4vw,52px);font-weight:800;color:var(--ink);line-height:1;margin-bottom:7px"><span data-count="3">3</span></div>
+      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;line-height:1.5">Startups<br>co-founded</div>
+    </div>
+    <div style="padding-left:20px">
+      <div style="font-family:'Syne',sans-serif;font-size:clamp(34px,4vw,52px);font-weight:800;color:var(--ink);line-height:1;margin-bottom:7px"><span data-count="5">5</span></div>
+      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;line-height:1.5">Case comp<br>podium finishes</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── VENTURES ──────────────────────────────────── -->
+<section id="ventures" style="padding:clamp(56px,6vw,80px) clamp(24px,4vw,56px);border-top:1px solid var(--line)">
+  <div style="max-width:1240px;margin:0 auto">
+    <div data-reveal style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:32px;flex-wrap:wrap;gap:12px">
+      <div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--accent);text-transform:uppercase;margin-bottom:8px">Ventures &amp; Builds</div>
+        <h2 style="font-family:'Syne',sans-serif;font-size:clamp(26px,2.8vw,40px);font-weight:700;letter-spacing:-0.025em;color:var(--ink)">What I've built.</h2>
+      </div>
+      <p style="font-size:12px;color:var(--muted);max-width:220px;text-align:right;line-height:1.6">₹25K seed → ₹2L GMV. Hackathon → 50 users. Proof of work.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+
+      <!-- VYBE — spans 2 cols -->
+      <div data-reveal style="grid-column:span 2;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;transition:border-color 0.22s,transform 0.22s,box-shadow 0.22s" style-hover="border-color:var(--line-accent);transform:translateY(-2px);box-shadow:0 12px 28px var(--accent-soft)">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap;gap:6px">
+          <span style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);background:var(--tag-bg);padding:4px 10px;border-radius:4px">Venture · Co-founder</span>
+          <span style="font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-tint);padding:4px 12px;border-radius:100px">₹2L GMV / ₹25K seed</span>
+        </div>
+        <h3 style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--ink);margin-bottom:8px">VYBE Fragrances</h3>
+        <p style="font-size:13px;color:var(--ink-soft);line-height:1.65;margin-bottom:14px">D2C fragrance brand — perfumes, solid perfumes, ittars. Premium, affordable, no gendered marketing. Buy by vibe.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span style="font-size:11px;color:var(--muted);background:var(--tag-bg);padding:3px 9px;border-radius:4px">8x return, 6 weeks</span>
+          <span style="font-size:11px;color:var(--muted);background:var(--tag-bg);padding:3px 9px;border-radius:4px">₹75K single-day revenue</span>
+          <span style="font-size:11px;color:var(--muted);background:var(--tag-bg);padding:3px 9px;border-radius:4px">65% gross margin</span>
+        </div>
+      </div>
+
+      <!-- Doodle -->
+      <div data-reveal data-delay="80" style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;transition:border-color 0.22s,transform 0.22s,box-shadow 0.22s" style-hover="border-color:var(--line-accent);transform:translateY(-2px);box-shadow:0 12px 28px var(--accent-soft)">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap;gap:6px">
+          <span style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);background:var(--tag-bg);padding:4px 10px;border-radius:4px">Venture · Co-founder</span>
+          <span style="font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-tint);padding:4px 12px;border-radius:100px">₹75K seeded</span>
+        </div>
+        <h3 style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:8px">Doodle by Canvas</h3>
+        <p style="font-size:13px;color:var(--ink-soft);line-height:1.65;margin-bottom:14px">"Wearable content" for kids — customizable character patches so wardrobes evolve as obsessions change.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span style="font-size:11px;color:var(--muted);background:var(--tag-bg);padding:3px 9px;border-radius:4px">SSB Hustle Program</span>
+          <span style="font-size:11px;color:var(--muted);background:var(--tag-bg);padding:3px 9px;border-radius:4px">First batch shipped</span>
+        </div>
+      </div>
+
+      <!-- Negotiator AI -->
+      <div data-reveal data-delay="50" style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;transition:border-color 0.22s,transform 0.22s,box-shadow 0.22s" style-hover="border-color:var(--line-accent);transform:translateY(-2px);box-shadow:0 12px 28px var(--accent-soft)">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap;gap:6px">
+          <span style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);background:var(--tag-bg);padding:4px 10px;border-radius:4px">AI Tool · Team build</span>
+          <span style="font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-tint);padding:4px 12px;border-radius:100px">3rd place</span>
+        </div>
+        <h3 style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:8px">Negotiator AI</h3>
+        <p style="font-size:13px;color:var(--ink-soft);line-height:1.65;margin-bottom:10px">AI negotiation practice simulator. Nexus Gen AI Hackathon 2025 at SSB. Led business strategy and problem framing.</p>
+        <span style="font-size:11px;color:var(--muted);background:var(--tag-bg);padding:3px 9px;border-radius:4px">50+ users · Live on Replit</span>
+      </div>
+
+      <!-- AutoCatalogue -->
+      <div data-reveal data-delay="110" style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;transition:border-color 0.22s,transform 0.22s,box-shadow 0.22s" style-hover="border-color:var(--line-accent);transform:translateY(-2px);box-shadow:0 12px 28px var(--accent-soft)">
+        <div style="margin-bottom:14px"><span style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);background:var(--tag-bg);padding:4px 10px;border-radius:4px">Automation · Team build</span></div>
+        <h3 style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:8px">AutoCatalogue</h3>
+        <p style="font-size:13px;color:var(--ink-soft);line-height:1.65;margin-bottom:10px">n8n workflow: Google Sheets update → formatted catalogue in minutes. Was 4–5 hours of manual work.</p>
+        <span style="font-size:11px;color:var(--accent);background:var(--accent-tint);padding:3px 9px;border-radius:4px">4–5 hrs → minutes</span>
+      </div>
+
+      <!-- Dating Analyzer + B2B tools combined -->
+      <div data-reveal data-delay="170" style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;transition:border-color 0.22s,transform 0.22s,box-shadow 0.22s" style-hover="border-color:var(--line-accent);transform:translateY(-2px);box-shadow:0 12px 28px var(--accent-soft)">
+        <div style="margin-bottom:14px"><span style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);background:var(--tag-bg);padding:4px 10px;border-radius:4px">AI Tool · Team build</span></div>
+        <h3 style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:8px">Dating Profile Analyzer</h3>
+        <p style="font-size:13px;color:var(--ink-soft);line-height:1.65">n8n + Claude + GPT-4 Vision → full PDF profile score in ~30s. Privacy-first, open-source.</p>
+      </div>
+
+      <!-- SiteScope + Food Lead Generator -->
+      <div data-reveal data-delay="130" style="grid-column:span 2;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;transition:border-color 0.22s,transform 0.22s,box-shadow 0.22s" style-hover="border-color:var(--line-accent);transform:translateY(-2px);box-shadow:0 12px 28px var(--accent-soft)">
+        <div style="margin-bottom:14px"><span style="font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);background:var(--tag-bg);padding:4px 10px;border-radius:4px">B2B Tools</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div>
+            <h3 style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--ink);margin-bottom:5px">SiteScope</h3>
+            <p style="font-size:13px;color:var(--ink-soft);line-height:1.6">GEO/SEO audit tool. Owned concept, strategy, and product direction end-to-end.</p>
+          </div>
+          <div>
+            <h3 style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--ink);margin-bottom:5px">Food Lead Generator</h3>
+            <p style="font-size:13px;color:var(--ink-soft);line-height:1.6">B2B supplier lead-gen for restaurant owners. Solo build.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── STRATEGY ──────────────────────────────────── -->
+<section id="strategy" style="padding:clamp(56px,6vw,80px) clamp(24px,4vw,56px);border-top:1px solid var(--line);background:var(--bg-soft)">
+  <div style="max-width:1240px;margin:0 auto">
+    <div data-reveal style="margin-bottom:32px">
+      <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--accent);text-transform:uppercase;margin-bottom:8px">Strategy &amp; Case Comps</div>
+      <h2 style="font-family:'Syne',sans-serif;font-size:clamp(26px,2.8vw,40px);font-weight:700;letter-spacing:-0.025em;color:var(--ink)">How I think.</h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+
+      <!-- Quenzy 1st -->
+      <div data-reveal style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;transition:border-color 0.22s,transform 0.22s,box-shadow 0.22s" style-hover="border-color:var(--line-accent);transform:translateY(-2px);box-shadow:0 12px 28px var(--accent-soft)">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px">
+          <span style="font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--accent);line-height:1">1st</span>
+          <span style="font-size:11px;color:var(--muted)">of 20 teams</span>
+        </div>
+        <div style="font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px">Quenzy GTM · SSB Case Comp</div>
+        <h3 style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--ink);margin-bottom:8px">GTM for a ₹99 prebiotic soda</h3>
+        <p style="font-size:13px;color:var(--ink-soft);line-height:1.65">"Affordable premium" positioning. 3 personas, 6-channel mix, 30-60-90 day roadmap. CAC: ₹450 → ₹280.</p>
+      </div>
+
+      <!-- Practo -->
+      <div data-reveal data-delay="80" style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;transition:border-color 0.22s,transform 0.22s,box-shadow 0.22s" style-hover="border-color:var(--line-accent);transform:translateY(-2px);box-shadow:0 12px 28px var(--accent-soft)">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px">
+          <span style="font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--ink-soft);line-height:1">Live Proj.</span>
+        </div>
+        <div style="font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px">Practo x SSB · GMV Growth</div>
+        <h3 style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--ink);margin-bottom:8px">₹1,075–2,400 Cr incremental GMV in 24M</h3>
+        <p style="font-size:13px;color:var(--ink-soft);line-height:1.65">Diagnosed a take-rate problem. 25 IDIs, 308 social posts, 58-person survey. Four plays: leakage, D2C OPD, surgical bundling, chronic care.</p>
+      </div>
+
+      <!-- Ubon 2nd -->
+      <div data-reveal data-delay="60" style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;transition:border-color 0.22s,transform 0.22s,box-shadow 0.22s" style-hover="border-color:var(--line-accent);transform:translateY(-2px);box-shadow:0 12px 28px var(--accent-soft)">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px">
+          <span style="font-family:'Syne',sans-serif;font-size:30px;font-weight:800;color:var(--ink-soft);line-height:1">2nd</span>
+        </div>
+        <div style="font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:5px">Ubon x YGL · Quick Commerce</div>
+        <h3 style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:7px">Blinkit GTM with guardrails</h3>
+        <p style="font-size:13px;color:var(--ink-soft);line-height:1.62">Brand repositioning + Bengaluru-first dark store rollout. "Sunne Ka Haq" campaign. Full 15-slide pitch.</p>
+      </div>
+
+      <!-- Voltride + Arohan -->
+      <div data-reveal data-delay="130" style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;transition:border-color 0.22s,transform 0.22s,box-shadow 0.22s" style-hover="border-color:var(--line-accent);transform:translateY(-2px);box-shadow:0 12px 28px var(--accent-soft)">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+              <span style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--ink-soft)">Runner-up</span>
+              <span style="font-size:10px;color:var(--muted)">Jadavpur University</span>
+            </div>
+            <h3 style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--ink)">Voltride — EV Sector Crisis Strategy</h3>
+          </div>
+          <div style="border-top:1px solid var(--line);padding-top:14px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+              <span style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--muted)">Top 5</span>
+              <span style="font-size:10px;color:var(--muted)">KJ Somaiya</span>
+            </div>
+            <h3 style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--ink)">Arohan — Workplace Burnout Case</h3>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── EXPERIENCE + SKILLS ─────────────────────── -->
+<section id="experience" style="padding:clamp(56px,6vw,80px) clamp(24px,4vw,56px);border-top:1px solid var(--line)">
+  <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start">
+
+    <!-- Timeline -->
+    <div>
+      <div data-reveal>
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--accent);text-transform:uppercase;margin-bottom:8px">Experience</div>
+        <h2 style="font-family:'Syne',sans-serif;font-size:clamp(26px,2.8vw,40px);font-weight:700;letter-spacing:-0.025em;color:var(--ink);margin-bottom:32px">Before the MBA.</h2>
+      </div>
+      <div data-reveal style="padding-left:22px;border-left:2px solid var(--line-accent);margin-bottom:28px;position:relative">
+        <div style="position:absolute;left:-5px;top:4px;width:8px;height:8px;background:var(--accent);border-radius:50%;box-shadow:0 0 8px var(--accent-soft)"></div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:6px;letter-spacing:0.04em">2022 — 2024</div>
+        <h3 style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:3px">Healthcare Sales &amp; BD</h3>
+        <div style="font-size:12px;color:var(--ink-soft);margin-bottom:11px">4 orgs · Pharma, Diagnostics, Medical Devices, Surgical</div>
+        <p style="font-size:13px;color:var(--ink-soft);line-height:1.68">Consistently 100–120% of quota. Built doctor and hospital networks across competitive pharma and diagnostics markets. Achievement-first, not employer-first.</p>
+      </div>
+      <div data-reveal data-delay="120" style="padding-left:22px;border-left:2px solid rgba(232,150,58,0.15);position:relative">
+        <div style="position:absolute;left:-5px;top:4px;width:8px;height:8px;background:var(--accent);border-radius:50%;box-shadow:0 0 8px var(--accent-soft)"></div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:6px;letter-spacing:0.04em">2024 — Present</div>
+        <h3 style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:3px">MBA Candidate</h3>
+        <div style="font-size:12px;color:var(--ink-soft);margin-bottom:11px">Scaler School of Business · Bangalore · Class of 2027</div>
+        <p style="font-size:13px;color:var(--ink-soft);line-height:1.68">PGP Management &amp; Technology. Running ventures, winning case comps, and shipping AI tools in parallel. ₹75K seed from SSB Hustle Program.</p>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div>
+      <div data-reveal>
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--accent);text-transform:uppercase;margin-bottom:8px">Skills &amp; Tools</div>
+        <h2 style="font-family:'Syne',sans-serif;font-size:clamp(26px,2.8vw,40px);font-weight:700;letter-spacing:-0.025em;color:var(--ink);margin-bottom:28px">How I work.</h2>
+      </div>
+      <div data-reveal data-delay="80" style="display:flex;flex-direction:column;gap:20px">
+        <div>
+          <div style="font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)">Strategy</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <span style="font-size:12px;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line);padding:5px 11px;border-radius:6px">GTM Strategy</span>
+            <span style="font-size:12px;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line);padding:5px 11px;border-radius:6px">Growth Strategy</span>
+            <span style="font-size:12px;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line);padding:5px 11px;border-radius:6px">Brand Strategy</span>
+            <span style="font-size:12px;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line);padding:5px 11px;border-radius:6px">Pitch Decks</span>
+            <span style="font-size:12px;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line);padding:5px 11px;border-radius:6px">Case Solving</span>
+            <span style="font-size:12px;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line);padding:5px 11px;border-radius:6px">Primary Research</span>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)">Tools &amp; Tech</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <span style="font-size:12px;color:var(--accent);background:var(--accent-tint);border:1px solid var(--accent-soft);padding:5px 11px;border-radius:6px">n8n</span>
+            <span style="font-size:12px;color:var(--accent);background:var(--accent-tint);border:1px solid var(--accent-soft);padding:5px 11px;border-radius:6px">Claude Code</span>
+            <span style="font-size:12px;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line);padding:5px 11px;border-radius:6px">Replit</span>
+            <span style="font-size:12px;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line);padding:5px 11px;border-radius:6px">Figma</span>
+            <span style="font-size:12px;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line);padding:5px 11px;border-radius:6px">Apify</span>
+            <span style="font-size:12px;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line);padding:5px 11px;border-radius:6px">Gamma</span>
+            <span style="font-size:12px;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line);padding:5px 11px;border-radius:6px">Apps Script</span>
+            <span style="font-size:12px;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line);padding:5px 11px;border-radius:6px">LLM APIs</span>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)">Domain</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <span style="font-size:12px;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line);padding:5px 11px;border-radius:6px">Healthcare / Pharma</span>
+            <span style="font-size:12px;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line);padding:5px 11px;border-radius:6px">D2C / E-commerce</span>
+            <span style="font-size:12px;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line);padding:5px 11px;border-radius:6px">Quick Commerce</span>
+            <span style="font-size:12px;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line);padding:5px 11px;border-radius:6px">B2B Sales &amp; BD</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── ABOUT + CONTACT ───────────────────────────── -->
+<section id="about" style="padding:clamp(56px,6vw,80px) clamp(24px,4vw,56px);border-top:1px solid var(--line);background:var(--bg-soft)">
+  <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start">
+
+    <!-- About -->
+    <div>
+      <div data-reveal>
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--accent);text-transform:uppercase;margin-bottom:8px">About</div>
+        <h2 style="font-family:'Syne',sans-serif;font-size:clamp(26px,2.8vw,40px);font-weight:700;letter-spacing:-0.025em;color:var(--ink);margin-bottom:22px">Built in the field.<br>Refined in the classroom.</h2>
+      </div>
+      <p data-reveal style="font-size:15px;color:var(--ink-soft);line-height:1.78;margin-bottom:16px">Two years in pharmaceutical and diagnostic sales taught me one thing: outcomes speak louder than titles. I hit 100–120% of quota across four healthcare organizations — not by following playbooks, but by finding angles no one else was looking at.</p>
+      <p data-reveal data-delay="100" style="font-size:15px;color:var(--ink-soft);line-height:1.78;margin-bottom:28px">Now I'm applying that same operator instinct to strategy, brand building, and growth. Looking for a Founder's Office or Chief of Staff role where I can be useful from day one.</p>
+      <div data-reveal data-delay="160" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div style="padding:13px 16px;background:var(--surface);border:1px solid var(--line);border-radius:8px">
+          <div style="font-size:10px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px">Currently</div>
+          <div style="font-size:13px;color:var(--ink);font-weight:500">MBA · Scaler School of Business</div>
+        </div>
+        <div style="padding:13px 16px;background:var(--surface);border:1px solid var(--line);border-radius:8px">
+          <div style="font-size:10px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px">Based in</div>
+          <div style="font-size:13px;color:var(--ink);font-weight:500">Bangalore (Originally Delhi)</div>
+        </div>
+        <div style="padding:13px 16px;background:var(--surface);border:1px solid var(--line);border-radius:8px">
+          <div style="font-size:10px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px">Targeting</div>
+          <div style="font-size:13px;color:var(--ink);font-weight:500">Founder's Office · CoS · Growth</div>
+        </div>
+        <div style="padding:13px 16px;background:var(--surface);border:1px solid var(--line);border-radius:8px">
+          <div style="font-size:10px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px">Education</div>
+          <div style="font-size:13px;color:var(--ink);font-weight:500">B.Pharm · Amity University</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact + Resume -->
+    <div id="contact">
+      <div data-reveal>
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--accent);text-transform:uppercase;margin-bottom:8px">Get in touch</div>
+        <h2 style="font-family:'Syne',sans-serif;font-size:clamp(40px,5vw,68px);font-weight:800;letter-spacing:-0.03em;color:var(--ink);margin-bottom:10px;line-height:0.92">Let's<br>talk.</h2>
+        <p style="font-size:14px;color:var(--ink-soft);line-height:1.7;margin-bottom:28px;max-width:340px">Looking for Founder's Office, Chief of Staff, or Growth roles. If you're building something, let's connect.</p>
+      </div>
+      <div data-reveal data-delay="80" style="display:flex;flex-direction:column;gap:13px;margin-bottom:24px">
+        <a href="/cdn-cgi/l/email-protection#117d707a627970683f2324212323516262733f6272707d74633f727e7c" style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--ink);transition:color 0.2s" style-hover="color:var(--accent)">
+          <span style="font-size:10px;color:var(--muted);width:48px;text-transform:uppercase;letter-spacing:0.08em;flex-shrink:0">Email</span>
+          <span class="__cf_email__" data-cfemail="1b777a7068737a6235292e2b29295b6868793568787a777e6935787476">[email&#160;protected]</span> ↗
+        </a>
+        <a href="https://linkedin.com/in/lakshay-vashist-11a387212" target="_blank" style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--ink);transition:color 0.2s" style-hover="color:var(--accent)">
+          <span style="font-size:10px;color:var(--muted);width:48px;text-transform:uppercase;letter-spacing:0.08em;flex-shrink:0">LinkedIn</span>
+          /in/lakshay-vashist ↗
+        </a>
+        <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--ink-soft)">
+          <span style="font-size:10px;color:var(--muted);width:48px;text-transform:uppercase;letter-spacing:0.08em;flex-shrink:0">Phone</span>
+          +91 98188 18179
+        </div>
+      </div>
+      <!-- Resume card -->
+      <div data-reveal data-delay="140" style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;text-align:center">
+        <div style="font-family:'Syne',sans-serif;font-size:44px;font-weight:800;color:var(--line);line-height:1;margin-bottom:2px">CV</div>
+        <div style="font-size:10px;color:var(--muted);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:18px">Resume / Download</div>
+        <a href="uploads/Lakshay_Vashist_Resume.docx" download="Lakshay_Vashist_Resume.docx" style="display:block;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;background:var(--accent);color:#fff;padding:14px 24px;border-radius:9px;letter-spacing:0.01em;transition:opacity 0.2s,transform 0.2s" style-hover="opacity:0.88;transform:translateY(-1px)">Download Resume ↓</a>
+        <p style="font-size:11px;color:var(--muted);margin-top:12px">Or email to request the PDF</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────────────── -->
+<footer style="padding:18px clamp(24px,4vw,56px);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:var(--bg)">
+  <span style="font-family:'Syne',sans-serif;font-weight:800;font-size:14px;color:var(--muted)">LV</span>
+  <span style="font-size:11px;color:var(--muted);letter-spacing:0.03em">Lakshay Vashist · Bangalore · 2026</span>
+  <a href="#" style="font-size:11px;color:var(--muted);transition:color 0.2s" style-hover="color:var(--accent)">Back to top ↑</a>
+</footer>
+</x-dc>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    // ── Theme toggle ───────────────────────────────────────
+    const saved = localStorage.getItem('lv-theme') || 'dark';
+    this._applyTheme(saved);
+
+    const btn = document.querySelector('[data-theme-toggle]');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+        this._applyTheme(cur === 'dark' ? 'light' : 'dark');
+      });
+    }
+
+    // ── Scroll reveal ──────────────────────────────────────
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        const delay = parseInt(el.getAttribute('data-delay') || '0', 10);
+        setTimeout(() => {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        }, delay);
+        io.unobserve(el);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+    document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+    // ── Counter animation ──────────────────────────────────
+    const co = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        const target = parseFloat(el.getAttribute('data-count'));
+        const suffix = el.getAttribute('data-suffix') || '';
+        let t0 = null;
+        const run = ts => {
+          if (!t0) t0 = ts;
+          const p = Math.min((ts - t0) / 1600, 1);
+          el.textContent = Math.floor((1 - Math.pow(1 - p, 3)) * target) + suffix;
+          if (p < 1) requestAnimationFrame(run);
+          else el.textContent = target + suffix;
+        };
+        requestAnimationFrame(run);
+        co.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
+  }
+
+  _applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('lv-theme', theme);
+    const sun = document.querySelector('[data-icon-sun]');
+    const moon = document.querySelector('[data-icon-moon]');
+    if (sun) sun.style.display = theme === 'dark' ? 'block' : 'none';
+    if (moon) moon.style.display = theme === 'dark' ? 'none' : 'block';
+  }
+}
+</script>
+</body>
+</html>
